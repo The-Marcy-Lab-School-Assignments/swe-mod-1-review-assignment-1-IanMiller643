@@ -1,5 +1,8 @@
 const extractHashtags = (post) => {
   // Your code here
+  const words = post.split(' ');
+  const hashtags = words.filter((word) => word[0] === '#');
+  return hashtags;
 }
 
 console.log(extractHashtags("Love this #coding bootcamp! #javascript #WebDev"));

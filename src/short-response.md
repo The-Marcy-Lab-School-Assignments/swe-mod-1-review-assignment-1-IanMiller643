@@ -28,7 +28,10 @@ In your response, make sure to cover the following details:
 
 ### Response 1
 
-Your response...
+Expressions are pieces of code that evaluate to a value. Function calls will resolve to an expression based on what is being returned within that function. Although a function may not have a return statement, it will implicitly evaluate to `undefined`.
+
+In the code above, a function called `double` is declared. Within that function the expression that is being returned is `num * 2`. When double is invoked in line 21, it evaluates to 10 because of the return statement. If we were to remove it, the function would implicitly evaluate to `undefined`.
+
 
 ---
 
@@ -76,40 +79,42 @@ console.log(userProfile); // reuben ogbonna (RO) - Age: 24
 ```
 Callstack: (recent calls at the top)
 ---------------------------
-[           ]
-[           ]
-[           ]
-[           ]
+[getFirstLetter()]
+[extractInitials()]
+[buildProfile()]
+[global]
 
 
 Variables by Scope:
 ---------------------------
 Global Scope:
-- buildProfile = ?
-- createFullName = ?
-- extractInitials = ?
-- getFirstLetter = ?
-- userProfile = ?
+- buildProfile = function
+- createFullName = function
+- extractInitials = function
+- getFirstLetter = function
+- userProfile = waiting
 
 buildProfile() scope:
-- firstName = ?
-- lastName = ?
-- age = ?
-- fullName = ?
-- initials = ?
-- bio = ?
+- firstName = 'rueben'
+- lastName = 'ogbonna'
+- age = 24
+- fullName = 'rueben ogbonna'
+- initials = waiting
+- bio = undefined
 
 createFullName() scope:
 - (list any parameters/variables)
-
+- first = 'rueben'
+- last= 'ogbonna'
+- fullName = 'rueben ogbonna'
 extractInitials() scope:
-- first = ?
-- last = ?
-- firstInitial = ?
-- lastInitial = ?
+- first = 'rueben'
+- last = 'ogbonna'
+- firstInitial = waiting
+- lastInitial = undefined
 
 getFirstLetter() scope:
-- name = ?
+- name = 'rueben'
 ```
 
 ---
@@ -147,7 +152,7 @@ console.log(count);
 
 ### Response 3
 
-Your response...
+In example A, the `count` variable will produce `1`. This is because within the the `incrementA()` function, it has access to `count` defined within the global scope and adds one to it every time the function is invoked. In example B, the `count` variable produces `0` because `count` is redefined within `incrementB()` function using the `let` keyword which is **block-scoped**. When `count` is logged to the console, it is referring to the one defined in global scope rather than the scope of the `incrementB` function. 
 
 ---
 
@@ -173,7 +178,7 @@ Which approach would you choose and why? In your answer, identify at least one p
 
 ### Response 4
 
-Your response...
+I would choose approach A because we're able to directly modify the original `students` array which makes the most sense in this case as that student is no longer enrolled. With approach B, the `students` array stays the same and each time a student needs to be removed, a new array has to be created. One bug with approach A is that if the student that is passed into the `indexOf()` method doesn't exist, then the last student in the array will be removed instead.
 
 ---
 
@@ -183,9 +188,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` - This array method adds an element to the end of an array.`(mutating)`
+- `pop()` - This array method removes the last element of an array.`(mutating)`
+- `shift()` - This array method removes the first element of an array.`(mutating)`
+- `unshift(value)` - This array method adds an element to the beginning of an array.`(mutating)`
+- `splice(index, deleteCount)` - This array method removes or replaces elements at a specific index of an array.`(mutating)`
+- `slice(start, end)` - This array method extracts a specific portion of an array based on the start and end values.`(non-mutating)`

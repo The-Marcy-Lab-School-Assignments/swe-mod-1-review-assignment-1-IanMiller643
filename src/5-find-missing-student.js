@@ -1,5 +1,7 @@
 const findMissingStudent = (yesterday, today) => {
   // Your code here
+  const missing = yesterday.filter((name) => !today.includes(name));
+  return missing.join('');
 }
 
 console.log(findMissingStudent(
